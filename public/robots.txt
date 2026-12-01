@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /search
+Disallow: /track
+
+Sitemap: https://fcms-e-library.pages.dev/sitemap.xml
