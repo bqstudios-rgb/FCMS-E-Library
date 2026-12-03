@@ -7,7 +7,7 @@ import MaterialCard from '../components/MaterialCard';
 import ViewToggle from '../components/ViewToggle';
 import { LoadingState, EmptyState, ErrorState } from '../components/States';
 
-const CATS = ['All', 'Notes', 'Slides', 'Past questions', 'Textbook'];
+const CATS = ['All', 'Notes', 'Documents', 'Textbooks'];
 
 export default function CourseDetail() {
   const { id } = useParams();

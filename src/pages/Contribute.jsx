@@ -2,10 +2,11 @@ import { useState } from 'react';
 import SEO from '../components/SEO';
 import Turnstile from '../components/Turnstile';
 import SubmitSuccess from '../components/SubmitSuccess';
+import PasteNotes from '../components/PasteNotes';
 import { useFetch } from '../hooks/useFetch';
 import { LoadingState, ErrorState } from '../components/States';
 
-const CATS = ['Notes', 'Past questions', 'Slides', 'Textbook'];
+const CATS = ['Notes', 'Documents', 'Textbooks'];
 const EXTS = ['pdf', 'doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'txt', 'jpg', 'jpeg', 'png'];
 const MAX = 6 * 1024 * 1024;
 
@@ -18,6 +19,7 @@ export default function Contribute() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [done, setDone] = useState(null);
+  const [mode, setMode] = useState('file');
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
   const submit = async (e) => {
@@ -64,6 +66,11 @@ export default function Contribute() {
       <SEO title="Contribute" />
       <h1>Contribute a file</h1>
       <p>Your file stays private until an admin approves it.</p>
+      <div className="tabs">
+        <button type="button" className={'tab' + (mode === 'file' ? ' active' : '')} onClick={() => { setMode('file'); setTok(''); }}>Upload a file</button>
+        <button type="button" className={'tab' + (mode === 'paste' ? ' active' : '')} onClick={() => setMode('paste')}>Paste notes</button>
+      </div>
+      {mode === 'paste' ? <PasteNotes courses={courses} onDone={setDone} /> : (
       <form onSubmit={submit}>
         <label>Your name
           <input value={f.name} onChange={set('name')} maxLength={80} required />
@@ -96,6 +103,7 @@ export default function Contribute() {
           {busy ? 'Uploading...' : 'Submit for review'}
         </button>
       </form>
+      )}
     </div>
   );
 }

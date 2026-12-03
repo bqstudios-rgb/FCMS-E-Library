@@ -129,7 +129,7 @@ function mMaterials() {
 function mMatForm(m) {
   mOpen(m ? "Edit material" : "Add material", async (b) => {
     const title = mEl("input", { type: "text", maxlength: "120", value: m ? m.title : "" });
-    const cat = mEl("select", {}, ...["Notes", "Past questions", "Slides", "Textbook"].map((c) => mEl("option", { value: c, text: c })));
+    const cat = mEl("select", {}, ...["Notes", "Documents", "Textbooks"].map((c) => mEl("option", { value: c, text: c })));
     if (m) cat.value = m.category || "Notes";
     const msg = mEl("p", { class: "m-note" });
     const go = mEl("button", { class: "m-pill m-wide" }, m ? "Save changes" : "Upload and publish");

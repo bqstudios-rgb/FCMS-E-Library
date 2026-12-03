@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Bulk upload | FCMS Library</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,sans-serif}
+[hidden]{display:none!important}
+body{background:#fff;color:#1F2937}
+main{max-width:420px;margin:20px auto;padding:0 16px 40px}
+h1{color:#002F68;font-size:22px;margin:12px 0}
+h2{color:#002F68;font-size:18px;margin:32px 0 12px;border-top:1px solid #E5E7EB;padding-top:20px}
+a{color:#002F68}
+label{display:block;font-size:14px;font-weight:500;color:#002F68;margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #E5E7EB;border-radius:8px;font-size:16px;background:#fff;color:#1F2937}
+button{width:100%;padding:12px;border:none;border-radius:999px;background:#04CEFF;color:#002F68;font-weight:600;font-size:15px;cursor:pointer;margin-bottom:10px}
+button:disabled{opacity:.5}
+.note{font-size:14px;color:#6B7280;margin-bottom:12px}
+li{list-style:none;border:1px solid #E5E7EB;border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:14px;overflow-wrap:anywhere}
+ul{padding:0}
+</style>
+</head>
+<body>
+<main>
+  <a href="/admin.html">Back to dashboard</a>
+  <p id="signin" class="note" hidden>Sign in on the dashboard first.</p>
+  <div id="app" hidden>
+    <h1>Bulk upload</h1>
+    <p class="note">Files publish straight away. 3 MB limit per file.</p>
+    <form id="bulk">
+      <label>Course<select id="course" required></select></label>
+      <label>Section<select id="category"><option>Notes</option><option>Documents</option><option>Textbooks</option></select></label>
+      <label>Batch name (admins only)<input id="batch" minlength="2" maxlength="80" required></label>
+      <label>Choose a folder<input id="folder" type="file" webkitdirectory multiple></label>
+      <label>Or choose files<input id="files" type="file" multiple></label>
+      <button id="start" type="submit">Upload all</button>
+      <button id="retry" type="button" hidden>Retry failed</button>
+    </form>
+    <p id="summary" class="note"></p>
+    <ul id="list"></ul>
+
+    <h2>Paste notes</h2>
+    <p class="note">Published straight away as a PDF under Notes.</p>
+    <form id="paste">
+      <label>Course<select id="pcourse" required></select></label>
+      <label>Title<input id="ptitle" minlength="3" maxlength="120" required></label>
+      <label>Notes<textarea id="ptext" rows="12" minlength="20" maxlength="50000" required></textarea></label>
+      <button id="publish" type="submit">Publish notes</button>
+    </form>
+    <p id="pmsg" class="note"></p>
+  </div>
+</main>
+<script src="/bulk.js"></script>
+</body>
+</html>

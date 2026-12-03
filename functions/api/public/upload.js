@@ -1,4 +1,4 @@
-import { json, sameOrigin, verifyTurnstile } from "../../utils/auth.js";
+import { json, sameOrigin, verifyTurnstile, checkLock } from "../../utils/auth.js";
 import { hit } from "../../utils/limit.js";
 import { sha256Hex } from "../../utils/crypto.js";
 import { MAX, STANDARD, MIME, looksRight, cleanName, bufHash, newTicket, newSecret } from "../../utils/files.js";
@@ -12,6 +12,7 @@ export async function onRequestPost({ request, env }) {
   const len = parseInt(request.headers.get("content-length") || "0", 10);
   if (len > MAX + 200 * 1024) return json({ error: "File is too large. The limit is 6 MB." }, 413);
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  if (await checkLock(env, ip, "script_block")) return json({ error: "Uploads from your network are blocked for 24 hours." }, 403);
   if (!(await hit(env, ip, "upload", 6, 3600))) return json({ error: "Too many uploads. Please try again later." }, 429);
   let form;
   try { form = await request.formData(); } catch { return json({ error: "Bad request" }, 400); }
